@@ -1,191 +1,248 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Formulario de contacto profesional. Completa tus datos y nos pondremos en contacto contigo lo antes posible.">
+    <title>Contacto | Mi Empresa</title>
+
+    <!-- Google Fonts: Inter (moderna y elegante) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --primary: #2563eb;      /* Azul profesional */
+            --primary-dark: #1d4ed8;
+            --gray-100: #f8fafc;
+            --gray-200: #e2e8f0;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --success: #10b981;
+            --error: #ef4444;
+            --radius: 12px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        bady {
-            font-family: Arial, sans-serif;
-            background: #f0f0f0f0;
-            padding: 20px; /*espacio interno del contenedor*/
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: var(--gray-800);
+            line-height: 1.6;
         }
 
         .container {
-            max-width: 600; /*ancho maximo del formulario */
-            margin: 0 auto; /*centrqar el contenedor */
-            background: white; /*fondo blando0 del conendor*/
-            padding: 30px; /*espacios internos */
-            border-radius: 10px; /*bordes redondeados */
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0); /*sobra suave */
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
         }
 
-        /* estilo del titulo principla */
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
         }
 
-        /*esstilos de subtitulos  (Formulario de contacto)*/
-        h2 {
-            color: #555;
-            margin-bottom: 10px;
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
 
-        /*parro inforativo */
-        p {
-            color: #666;
-            line-height: 1.6; /*espacio entre lineas*/
-            margin-bottom: 10px;
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
         }
 
-        /*etiquetas de los campos del formulario */
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
         label {
-            display: block; /*hace que ocupe una linea completa */
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold; /*negrita*/
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--gray-800);
+            font-size: 0.95rem;
         }
 
-        /*campo de trxto y areas del mensaje */
-        input, textarea {
-            width: 100%; /*ocupa todo el ancho disponible */
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px; /*tamaño del trexto*/
+        label span.required {
+            color: var(--error);
         }
 
-        /*definir el tamaño minimo del area del texto */
+        input[type="text"],
+        input[type="email"],
         textarea {
-            min-height: 100px;
-            resize: vertical; /*me permite agregar los tamañanos verticalmente */
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            background-color: #fff;
         }
 
-        /*estilo del boton de envia */
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
         button {
-            width: 100px;
-            padding: 12px;
-            background: #007bff; /*Azzul principal */
+            background: var(--primary);
             color: white;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer; /*muestra un diseño de mano al pasar con el mouse */
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
         }
 
-        /* Estilos para los mensajes de alerta */
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
         .message {
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 5px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: 600;
             display: none;
-            font-weight: bold;
+            animation: fadeIn 0.4s ease;
         }
 
         .message.success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
         }
 
         .message.error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header {
+                padding: 30px 20px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .form-container {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 <body>
-    <!--=================CONTENIDO DE LA PAGINA ======================-->
-    <!--AQUI ETA LA INFORMACION DE CONTACTO Y LOS TEXTOS INFORMATIVOS -->
 
     <div class="container">
-        <!--titulo principa de la pagina -->
-        <h1>Contactos</h1>
+        <div class="header">
+            <h1>Contáctanos</h1>
+            <p>Completa el formulario y te responderemos en menos de 24 horas</p>
+        </div>
 
-        <p>completar el formularrio y nos pondresmos en contacto</p>
+        <div class="form-container">
+            <div id="mensajeAlerta" class="message"></div>
 
-        <h2>formulari de contacto</h2>
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre completo <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Juan David Pérez">
+                </div>
 
-        <div id="mensajeAlerta" class="menssage"></div>
+                <div class="form-group">
+                    <label for="correo">Correo electrónico <span class="required">*</span></label>
+                    <input type="email" id="correo" name="correo" required placeholder="juan@example.com">
+                </div>
 
-        <form id="contactForm">
-            <label for="nombre">Nombre *</label>
-            <input type="text" id="nombre" name="nombre" required>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje <span class="required">*</span></label>
+                    <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+                </div>
 
-            <label for="correo">Correo *</label>
-            <input type="email" id="correo" name="correo" required>
-
-            <label for="mensajTexto">Mensaje *</label>
-            <textarea type="mensajTexto" id="mensaje" name="mensjae"></textarea>
-
-            <button type="submit">Enviar</button>
-        </form>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
     </div>
 
     <script>
-        /*===========================LOGICA DEL FORMULARIO EN JAVASCRIPT=======================
-        este bloque de controla lo que pasa cuando el usuario envia el formulario.
-        Se encarga de mandar los datos al servidor y mostrar los mensajes */
-
-        // Capturar el evento de envío del formulario
         document.getElementById('contactForm').addEventListener('submit', async function(e) {
-            e.preventDefault(); // Prevenir el envío tradicional del formulario
+            e.preventDefault();
 
-            // Recopilar los datos del formulario
+            const mensajeDiv = document.getElementById('mensajeAlerta');
+            mensajeDiv.style.display = 'none';
+
             const formData = {
-                nombre: document.getElementById('nombre').value,
-                correo: document.getElementById('correo').value,
-                mensaje: document.getElementById('mensaje').value
-            }
-
-            console.log('datos a enviar: ', formData); /*muestra en la consola los datos a enviar */
+                nombre: document.getElementById('nombre').value.trim(),
+                correo: document.getElementById('correo').value.trim(),
+                mensaje: document.getElementById('mensaje').value.trim()
+            };
 
             try {
-                /*ENVIAR LOS DATOS AL SERVIDOR (RUTA /contacto)*/
                 const response = await fetch('/contacto', {
                     method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(formData)
                 });
 
-                //Convertir la respuesta del servidor en JSON 
                 const result = await response.json();
 
-                // Selecciona el div donde se mostrará el mensaje
-                const mensajeDiv = document.getElementById('mensajeAlerta');
-
-                // Si la respuesta del servidor es correcta (código 200 o 201)
                 if (response.ok) {
-                    mensajeDiv.className = 'message success'; // Usa estilo verde
-                    mensajeDiv.textContent = '' + result.mensaje; // Muestra mensaje de éxito
-                    mensajeDiv.style.display = 'block'; // Hace visible el mensaje
-                    document.getElementById('contactForm').reset(); // Limpia los campos del formulario
+                    mensajeDiv.className = 'message success';
+                    mensajeDiv.textContent = result.mensaje || '¡Mensaje enviado con éxito! Te contactaremos pronto.';
+                    document.getElementById('contactForm').reset();
                 } else {
-                    // Si hay error, muestra el mensaje en rojo
                     mensajeDiv.className = 'message error';
-                    mensajeDiv.textContent = ' ' + result.error;
-                    mensajeDiv.style.display = 'block';
+                    mensajeDiv.textContent = result.error || 'Ocurrió un error al enviar el mensaje.';
                 }
-
-                // Oculta el mensaje después de 5 segundos
-                setTimeout(() => { mensajeDiv.style.display = 'none'; }, 5000);
-            } catch (error) {
-                // Si el servidor no responde o hay fallo de conexión
-                const mensajeDiv = document.getElementById('mensajeAlerta');
+            } catch (err) {
                 mensajeDiv.className = 'message error';
-                mensajeDiv.textContent = ' Error de conexión';
-                mensajeDiv.style.display = 'block';
+                mensajeDiv.textContent = 'Error de conexión. Por favor intenta más tarde.';
             }
+
+            mensajeDiv.style.display = 'block';
+            setTimeout(() => { mensajeDiv.style.display = 'none'; }, 6000);
         });
     </script>
 </body>
